@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg"><title>RISE</title>
+<style>
+:root{--bg:#0b1020;--c:#141b34;--c2:#1b2446;--v:#8b5cf6;--g:#e5b94e;--t:#f4f5fa;--m:#98a2c0;--ok:#34d399}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px}header h1{margin:0;font-size:22px;letter-spacing:3px;background:linear-gradient(90deg,var(--v),var(--g));-webkit-background-clip:text;color:transparent}
+main{padding:6px 14px 100px;max-width:640px;margin:auto}h2{font-size:13px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin:18px 4px 8px}h3{margin:0 0 8px}
+.card{background:linear-gradient(160deg,var(--c2),var(--c));border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 6px 18px #0006;border:1px solid #ffffff10;animation:f .3s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sm{color:var(--m);font-size:13px}.gold{color:var(--g)}
+button{font:inherit;border:0;border-radius:12px;padding:9px 14px;background:var(--c2);color:var(--t);cursor:pointer}button.p{background:linear-gradient(135deg,var(--v),#6d28d9)}button.g{background:#ffffff12}button.x{color:#f87171;padding:6px 10px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff20;background:#0b1020;color:var(--t);font:inherit;margin:4px 0 10px}
+.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430f2;backdrop-filter:blur(10px);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #ffffff12}
+nav button{flex:1;background:none;color:var(--m);font-size:10px;padding:6px 0;border-radius:10px}nav button.on{color:var(--v)}nav button.on .i{filter:drop-shadow(0 0 6px var(--v))}nav span{display:block}
+.rings{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px}.rg{position:relative;width:84px;height:100px;text-align:center}.rg svg{width:80px;height:80px;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:7;stroke-linecap:round}.rg .bg{stroke:#ffffff14}.rg .fg{transition:stroke-dasharray .6s}.rg b{position:absolute;top:28px;left:0;right:0}.rg small{color:var(--m);font-size:11px}
+.bar{height:8px;border-radius:5px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--g))}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin:1px;background:#ffffff14}.dot.on{background:var(--v)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0}.chk input{width:22px;height:22px;margin:0}
+.big{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}.empty{text-align:center;color:var(--m);padding:18px}
+#m{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:flex-end;justify-content:center;overflow:auto}#m.on{display:flex}#m form{width:100%;max-width:640px;margin:0;border-radius:22px 22px 0 0}
+.dys{display:flex;gap:4px}.dys label{flex:1;text-align:center;background:#0b1020;border-radius:8px;padding:6px 0}.dys input{width:auto;margin:0}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--v);padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;z-index:10;pointer-events:none}#toast.on{opacity:1}
+#sp{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;animation:o 1.4s forwards}@keyframes o{70%{opacity:1}to{opacity:0;visibility:hidden}}#sp b{font-size:34px;letter-spacing:8px;color:var(--g)}
+</style></head><body>
+<div id="sp"><svg width="90" height="90" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#8b5cf6"/><path d="M28 62l22-22 22 22M28 44l22-22 22 22" stroke="#e5b94e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RISE</b></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></symbol>
+<symbol id="study" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6M20 4v14h-6"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 9h2a2 2 0 010 5h-2M8 2v3M12 2v3"/></symbol>
+<symbol id="habit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+</defs></svg>
+<header><h1>RISE</h1><button class="g" onclick="go('set')" aria-label="Settings"><svg class="i"><use href="#gear"/></svg></button></header>
+<main id="v"></main><nav id="nav"></nav><div id="m"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='rise.v1';
+const def=()=>({courses:[],study:[],plans:[],wlog:[],weights:[],coffee:{limit:4,target:0,auto:0,changed:'',start:'',log:{}},habits:[],focus:[],set:{name:'',f:25,b:5,goal:120,wgoal:''}});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save: storage full or blocked')}rsync()};
+const D=n=>{const d=new Date();d.setDate(d.getDate()-(n||0));return d.toLocaleDateString('en-CA')},wd=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDay()};
+const id=()=>Math.random().toString(36).slice(2,9),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],last=(d,n)=>d>D(n)&&d<=D(0);
+const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const sum=(a,n,k)=>a.filter(x=>last(x.d,n)).reduce((s,x)=>s+(+x[k]||0),0);
+const ring=(p,l,c)=>{p=Math.max(0,Math.min(1,p||0));const C=2*Math.PI*34;return `<div class="rg"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="bg"/><circle cx="40" cy="40" r="34" class="fg" style="stroke:${c||'var(--v)'};stroke-dasharray:${C*p} ${C}"/></svg><b>${Math.round(p*100)}%</b><small>${l}</small></div>`};
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p*100)}%"></i></div>`;
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.className='on';clearTimeout(tt);tt=setTimeout(()=>e.className='',2200)}
+function cm(){$('#m').className=''}
+function form(t,f,cb){const m=$('#m');m.innerHTML=`<form class="card"><h3>${t}</h3>${f.map(([k,l,ty,v,o])=>`<label class="sm">${l}${ty=='sel'?`<select name="${k}">${o.map(x=>`<option value="${x[0]}" ${x[0]==v?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`:ty=='days'?`<div class="dys">${[0,1,2,3,4,5,6].map(i=>`<label>${DN[i][0]}<br><input type="checkbox" name="d" value="${i}" ${(v||[0,1,2,3,4,5,6]).includes(i)?'checked':''}></label>`).join('')}</div>`:ty=='ta'?`<textarea name="${k}" rows="5">${esc(v)}</textarea>`:`<input name="${k}" type="${ty}" value="${esc(v)}">`}</label>`).join('')}<div class="row"><button type="button" class="g" onclick="cm()">Cancel</button><button class="p">Save</button></div></form>`;m.className='on';m.querySelector('form').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd);o.d=fd.getAll('d').map(Number);cm();cb(o);save();render()}}
+const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
+// ---- habits
+const due=(h,i)=>h.days.includes(wd(i)),
+streak=h=>{let s=0;for(let i=0;i<400;i++){if(!due(h,i))continue;if(h.done[D(i)])s++;else if(i)break}return s},
+pct=h=>{let a=0,b=0;for(let i=0;i<30;i++)if(due(h,i)){a++;if(h.done[D(i)])b++}return a?b/a:0};
+const hToday=()=>{const l=S.habits.filter(h=>due(h,0));return l.length?l.filter(h=>h.done[D(0)]).length/l.length:0};
+// ---- coffee
+const cof=(n=0)=>S.coffee.log[D(n)]||0;
+function taper(){const c=S.coffee;if(c.auto>0&&c.limit>c.target){if(!c.changed)c.changed=D(0);const days=(new Date(D(0))-new Date(c.changed))/864e5;if(days>=c.auto){c.limit--;c.changed=D(0);save()}}}
+function coffeeFree(){const c=S.coffee;if(!c.start)return 0;let n=0;for(let i=0;;i++){const d=D(i);if(d<c.start)break;if(!cof(i))n++}return n}
+// ---- views
+const V={};
+V.home=()=>{const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',sd=S.courses.filter(c=>c.days.includes(new Date().getDay())),wp=S.plans.filter(p=>p.days.includes(new Date().getDay())),sm=sum(S.study,1,'m'),lim=S.coffee.limit;
+return `<div class="card"><h3>${g}${S.set.name?', '+esc(S.set.name):''}</h3><div class="sm">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><p class="gold">${['Small actions. Strong habits.','Rise every day. Become better.','Progress beats perfection.','One focused hour changes a day.'][new Date().getDate()%4]}</p>
+<div class="rings">${ring(sm/S.set.goal,'Study')}${ring(hToday(),'Habits','var(--g)')}${ring(lim?Math.min(1,cof()/lim):0,'Coffee','#f59e0b')}${ring(wp.length?wp.filter(p=>S.wlog.some(w=>w.d==D(0)&&w.p==p.id)).length/wp.length:0,'Workout','var(--ok)')}</div></div>
+<h2>Today's study</h2><div class="card">${sd.length?sd.map(c=>`<div class="row"><span>${esc(c.n)}</span><span class="sm">${c.t||''}</span></div>`).join(''):'<div class="empty">No courses scheduled today</div>'}<div class="sm">Studied today: ${sm} min of ${S.set.goal}</div></div>
+<h2>Today's workout</h2><div class="card">${wp.length?wp.map(p=>`<div class="row"><span>${esc(p.n)} · ${p.ex.length} exercises</span><span class="sm">${S.wlog.some(w=>w.d==D(0)&&w.p==p.id)?'Done':'Pending'}</span></div>`).join(''):'<div class="empty">Rest day</div>'}</div>
+<h2>Habits</h2><div class="card">${habList(S.habits.filter(h=>due(h,0)))}</div>
+<h2>Coffee</h2><div class="card row"><span>${cof()} / ${lim} cups</span><span><button onclick="A.cup(-1)">−</button> <button class="p" onclick="A.cup(1)">+1</button></span></div>
+<button class="p" style="width:100%" onclick="go('focus')">${ic('timer')} Start focus session</button>`};
+const habList=l=>l.length?l.map(h=>`<label class="chk"><input type="checkbox" ${h.done[D(0)]?'checked':''} onchange="A.hab('${h.id}')"><span style="flex:1">${esc(h.n)}</span><span class="gold">${streak(h)}d</span></label>`).join(''):'<div class="empty">No habits due today</div>';
+V.study=()=>{const m=sum(S.study,7,'m'),dd=new Set(S.study.filter(x=>last(x.d,30)).map(x=>x.d)).size;
+return `<div class="rings card">${ring(sum(S.study,1,'m')/S.set.goal,'Today')}${ring(m/(S.set.goal*7),'Week')}${ring(dd/30,'Consistency','var(--g)')}</div><div class="sm" style="text-align:center">Week ${(m/60).toFixed(1)} h · Month ${(sum(S.study,30,'m')/60).toFixed(1)} h</div>
+<div class="row"><h2>Courses</h2><span><button onclick="A.session()">Log session</button> <button class="p" onclick="A.course()">+ Course</button></span></div>
+${S.courses.length?S.courses.map(c=>{const w=S.study.filter(x=>x.c==c.id&&last(x.d,7)).reduce((s,x)=>s+x.m,0),left=c.dl?Math.ceil((new Date(c.dl)-new Date(D(0)))/864e5):null;return `<div class="card"><div class="row"><b>${esc(c.n)}</b><span><button class="g" onclick="A.course('${c.id}')">Edit</button><button class="x" onclick="A.del('courses','${c.id}')">Delete</button></span></div><div class="sm">${c.days.map(i=>DN[i]).join(' ')} ${c.t||''}${left!=null?` · deadline in ${left} days`:''}</div>${c.goal?bar(w/(c.goal*60))+`<div class="sm">${(w/60).toFixed(1)} / ${c.goal} h this week</div>`:''}${(c.tasks||[]).map(t=>`<label class="chk"><input type="checkbox" ${t.done?'checked':''} onchange="A.task('${c.id}','${t.id}')"><span style="flex:1;${t.done?'text-decoration:line-through;color:var(--m)':''}">${esc(t.t)}</span></label>`).join('')}<button class="g" onclick="A.addTask('${c.id}')">+ Topic / task</button></div>`}).join(''):'<div class="card empty">Add your first course to build a timetable.</div>'}
+<h2>Timetable</h2><div class="card">${DN.map((n,i)=>{const l=S.courses.filter(c=>c.days.includes(i));return l.length?`<div class="row"><b>${n}</b><span class="sm">${l.map(c=>esc(c.n)+(c.t?' '+c.t:'')).join(', ')}</span></div>`:''}).join('')||'<div class="empty">Nothing scheduled</div>'}</div>`};
+V.fit=()=>{const wk=S.wlog.filter(w=>last(w.d,7)).length,pl=S.plans.reduce((s,p)=>s+p.days.length,0),ws=S.weights,lw=ws[ws.length-1],dl=lw&&ws.length>1?lw.w-ws[0].w:0;
+return `<div class="card row"><div><b>${wk}</b> workouts this week<div class="sm">${pl?`Plan: ${pl}/week`:'No plan yet'}</div></div>${ring(pl?wk/pl:0,'Weekly','var(--ok)')}</div>
+<div class="row"><h2>Workout plans</h2><button class="p" onclick="A.plan()">+ Plan</button></div>
+${S.plans.length?S.plans.map(p=>{const dn=S.wlog.some(w=>w.d==D(0)&&w.p==p.id);return `<div class="card"><div class="row"><b>${esc(p.n)}</b><span class="sm">${p.days.map(i=>DN[i]).join(' ')}</span></div>${p.ex.map(e=>`<div class="row sm"><span>${esc(e.n)} · ${e.s}×${e.r}</span><button class="g" onclick="A.rest(${e.rest})">Rest ${e.rest}s</button></div>`).join('')}<div class="row"><button class="${dn?'g':'p'}" onclick="A.wdone('${p.id}')">${dn?'Undo today':'Mark complete'}</button><span><button class="g" onclick="A.plan('${p.id}')">Edit</button><button class="x" onclick="A.del('plans','${p.id}')">Delete</button></span></div></div>`}).join(''):'<div class="card empty">Create a custom plan with your own exercises.</div>'}
+<div class="row"><h2>Body progress</h2><button onclick="A.weight()">Log weight</button></div><div class="card">${lw?`<b>${lw.w} kg</b> <span class="sm">(${dl>0?'+':''}${dl.toFixed(1)} since start${S.set.wgoal?`, goal ${S.set.wgoal} kg`:''})</span>${spark(ws.slice(-14).map(x=>x.w))}`:'<div class="empty">No entries yet</div>'}</div>`};
+const spark=v=>{if(v.length<2)return '';const a=Math.min(...v),b=Math.max(...v)||1,r=b-a||1;return `<svg viewBox="0 0 200 50" style="width:100%;height:60px"><polyline fill="none" stroke="#8b5cf6" stroke-width="2" points="${v.map((x,i)=>`${i*200/(v.length-1)},${45-(x-a)/r*40}`).join(' ')}"/></svg>`};
+V.coffee=()=>{const c=S.coffee,w1=[0,1,2,3,4,5,6].reduce((s,i)=>s+cof(i),0),w0=[7,8,9,10,11,12,13].reduce((s,i)=>s+cof(i),0),msg=!c.start?'Start logging today. Every cup counted is progress.':cof()<=c.limit?'You are within your limit. Keep going!':'Over today. No judgment: tomorrow is a fresh start.';
+return `<div class="card"><div class="big">${cof()}<span class="sm"> / ${c.limit}</span></div>${bar(c.limit?cof()/c.limit:0)}<div class="row" style="margin-top:12px;justify-content:center"><button onclick="A.cup(-1)">− 1</button><button class="p" onclick="A.cup(1)">+ 1 cup</button></div><p class="gold" style="text-align:center">${msg}</p></div>
+<div class="rings card">${ring(Math.min(1,coffeeFree()/30),coffeeFree()+' free days','var(--g)')}<div style="align-self:center"><div class="sm">Last 7 days: <b>${w1}</b> cups</div><div class="sm">Previous 7: <b>${w0}</b> cups</div>${w0>w1?`<div style="color:var(--ok)">Down ${w0-w1} cups. Nice!</div>`:''}</div></div>
+<div class="card"><div class="row"><span>Daily limit ${c.limit}${c.auto?` · target ${c.target}, −1 every ${c.auto} days`:''}</span><button onclick="A.coffeeGoal()">Set goals</button></div></div>`};
+V.habits=()=>`<div class="row"><h2>Habits · ${Math.round(hToday()*100)}% today</h2><button class="p" onclick="A.habit()">+ Habit</button></div>${S.habits.length?S.habits.map(h=>`<div class="card"><div class="row"><b>${esc(h.n)}</b><span class="gold">${streak(h)} day streak</span></div><div class="sm">${h.days.length==7?'Daily':h.days.map(i=>DN[i]).join(' ')}${h.t?' · '+h.t:''} · ${Math.round(pct(h)*100)}% (30 d)</div><div style="margin:8px 0">${Array.from({length:28},(_,i)=>27-i).map(i=>`<span class="dot ${h.done[D(i)]?'on':''}" style="${due(h,i)?'':'opacity:.3'}"></span>`).join('')}</div><div class="row"><button class="${h.done[D(0)]?'g':'p'}" onclick="A.hab('${h.id}')">${h.done[D(0)]?'Undo today':'Complete today'}</button><span><button class="g" onclick="A.habit('${h.id}')">Edit</button><button class="x" onclick="A.del('habits','${h.id}')">Delete</button></span></div></div>`).join(''):'<div class="card empty">Add a habit to start your first streak.</div>'}`;
+// ---- focus
+const F={mode:'study',phase:'f',left:null,end:0,run:false,iv:null};
+const fd=()=>(F.phase=='f'?S.set.f:S.set.b)*60,fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const cur=()=>F.run?Math.max(0,Math.ceil((F.end-Date.now())/1000)):(F.left??fd());
+function tick(){const s=cur();if($('#tm'))$('#tm').textContent=fmt(s);if(F.run&&s<=0)fin()}
+function fin(){clearInterval(F.iv);F.run=false;F.left=null;if(F.phase=='f'){S.focus.push({id:id(),d:D(0),m:S.set.f,mode:F.mode});F.phase='b';toast('Focus complete! Take a break.')}else{F.phase='f';toast('Break over.')}save();LN||notify('RISE timer finished');navigator.vibrate&&navigator.vibrate([300,100,300]);render()}
+V.focus=()=>{const td=S.focus.filter(x=>x.d==D(0));return `<div class="card"><div class="row" style="justify-content:center">${['study','workout'].map(m=>`<button class="${F.mode==m?'p':'g'}" onclick="F.mode='${m}';render()">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><div class="sm" style="text-align:center;margin-top:10px">${F.phase=='f'?'Focus':'Break'} · ${F.mode}</div><div class="big" id="tm">${fmt(cur())}</div><div class="row" style="justify-content:center">${F.run?'<button class="p" onclick="A.fpause()">Pause</button>':`<button class="p" onclick="A.fstart()">${F.left!=null?'Resume':'Start'}</button>`}<button class="g" onclick="A.freset()">Reset</button><button class="g" onclick="A.fset()">Durations</button></div></div>
+<div class="card"><b>${td.length}</b> sessions · <b>${td.reduce((s,x)=>s+x.m,0)}</b> min today</div><h2>History</h2><div class="card">${S.focus.slice(-8).reverse().map(x=>`<div class="row sm"><span>${x.d} · ${x.mode}</span><span>${x.m} min</span></div>`).join('')||'<div class="empty">No sessions yet</div>'}</div>`};
+// ---- stats
+V.stats=()=>{const days=[6,5,4,3,2,1,0],vals=days.map(i=>S.study.filter(x=>x.d==D(i)).reduce((s,x)=>s+x.m,0)/60),mx=Math.max(1,...vals),wk=S.wlog.filter(w=>last(w.d,7)).length,hp=S.habits.length?S.habits.reduce((s,h)=>s+pct(h),0)/S.habits.length:0,top=Math.max(0,...S.habits.map(streak)),ach=[[S.study.reduce((s,x)=>s+x.m,0)>=600,'10 hours studied'],[top>=7,'7-day habit streak'],[S.focus.length>=10,'10 focus sessions'],[coffeeFree()>=1,'First coffee-free day'],[S.wlog.length>=5,'5 workouts done']];
+return `<div class="card"><h3>Study hours · last 7 days</h3><svg viewBox="0 0 280 110" style="width:100%">${vals.map((v,i)=>`<rect x="${i*40+8}" y="${90-v/mx*80}" width="26" height="${v/mx*80}" rx="6" fill="#8b5cf6"/><text x="${i*40+21}" y="106" fill="#98a2c0" font-size="10" text-anchor="middle">${DN[wd(days[i])][0]}</text><text x="${i*40+21}" y="${84-v/mx*80}" fill="#e5b94e" font-size="9" text-anchor="middle">${v?v.toFixed(1):''}</text>`).join('')}</svg></div>
+<div class="rings card">${ring(hp,'Habits 30d','var(--g)')}${ring(S.plans.reduce((s,p)=>s+p.days.length,0)?wk/S.plans.reduce((s,p)=>s+p.days.length,0):0,'Workouts','var(--ok)')}${ring(Math.min(1,coffeeFree()/30),'Coffee free','#f59e0b')}${ring(Math.min(1,sum(S.focus,7,'m')/300),'Focus 5h')}</div>
+<div class="card"><div class="row"><span>Study this month</span><b>${(sum(S.study,30,'m')/60).toFixed(1)} h</b></div><div class="row"><span>Focus sessions (7d)</span><b>${S.focus.filter(x=>last(x.d,7)).length}</b></div><div class="row"><span>Best streak</span><b>${top} days</b></div></div>
+<h2>Achievements</h2><div class="card">${ach.map(a=>`<div class="row" style="padding:4px 0;${a[0]?'':'opacity:.4'}"><span>${a[1]}</span><span class="gold">${a[0]?'Unlocked':'Locked'}</span></div>`).join('')}</div>`};
+V.set=()=>`<div class="card"><h3>Settings</h3><div class="row"><span>Name</span><button onclick="A.prof()">Edit profile & goals</button></div><p class="sm">Study goal ${S.set.goal} min/day · Timer ${S.set.f}/${S.set.b} min${S.set.wgoal?` · Weight goal ${S.set.wgoal} kg`:''}</p></div>
+<div class="card"><h3>Data</h3><p class="sm">All data stays on this device.</p><div class="row"><button class="p" onclick="A.exp()">Back up (download)</button><button onclick="$('#imp').click()">Restore</button><button class="x" onclick="A.reset()">Reset all</button></div><input id="imp" type="file" accept=".json" hidden onchange="A.imp(this)"></div><button class="g" style="width:100%" onclick="go('home')">Back</button>`;
+// ---- actions
+const A={
+cup(n){const c=S.coffee;if(!c.start)c.start=D(0);c.log[D(0)]=Math.max(0,cof()+n);save();render()},
+hab(i){const h=S.habits.find(x=>x.id==i);h.done[D(0)]?delete h.done[D(0)]:h.done[D(0)]=1;save();render()},
+habit(i){const h=S.habits.find(x=>x.id==i)||{n:'',days:[0,1,2,3,4,5,6],t:''};form(i?'Edit habit':'New habit',[['n','Habit name','text',h.n],['d','Days','days',h.days],['t','Reminder time (optional)','time',h.t]],o=>{if(!o.n.trim())return;if(o.t)askNotify();if(i)Object.assign(h,{n:o.n,days:o.d,t:o.t});else S.habits.push({id:id(),n:o.n,days:o.d.length?o.d:[0,1,2,3,4,5,6],t:o.t,done:{}})})},
+course(i){const c=S.courses.find(x=>x.id==i)||{n:'',days:[],t:'',dl:'',goal:''};form(i?'Edit course':'New course',[['n','Course / subject','text',c.n],['d','Study days','days',c.days],['t','Study time (reminder)','time',c.t],['dl','Deadline (optional)','date',c.dl],['goal','Weekly goal (hours)','number',c.goal]],o=>{if(!o.n.trim())return;if(o.t)askNotify();const v={n:o.n,days:o.d,t:o.t,dl:o.dl,goal:num(o.goal,0)};i?Object.assign(c,v):S.courses.push({id:id(),tasks:[],...v})})},
+addTask(i){form('Add topic / task',[['t','Title','text','']],o=>{if(o.t.trim())S.courses.find(c=>c.id==i).tasks.push({id:id(),t:o.t,done:false})})},
+task(c,t){const x=S.courses.find(a=>a.id==c).tasks.find(a=>a.id==t);x.done=!x.done;save();render()},
+session(){if(!S.courses.length)return toast('Add a course first');form('Log study session',[['c','Course','sel',S.courses[0].id,S.courses.map(c=>[c.id,c.n])],['m','Minutes','number',30],['date','Date','date',D(0)]],o=>{const m=num(o.m,0);if(m>0)S.study.push({id:id(),c:o.c,m,d:o.date||D(0)})})},
+plan(i){const p=S.plans.find(x=>x.id==i)||{n:'',days:[],ex:[]};form(i?'Edit plan':'New workout plan',[['n','Plan name','text',p.n],['d','Days','days',p.days],['ex','Exercises: name, sets, reps, rest seconds (one per line)','ta',p.ex.map(e=>[e.n,e.s,e.r,e.rest].join(', ')).join('\n')]],o=>{if(!o.n.trim())return;const ex=o.ex.split('\n').map(l=>l.split(',').map(s=>s.trim())).filter(a=>a[0]).map(a=>({n:a[0],s:num(a[1],3),r:num(a[2],10),rest:num(a[3],60)}));i?Object.assign(p,{n:o.n,days:o.d,ex}):S.plans.push({id:id(),n:o.n,days:o.d,ex})})},
+wdone(p){const k=S.wlog.findIndex(w=>w.d==D(0)&&w.p==p);k>=0?S.wlog.splice(k,1):S.wlog.push({d:D(0),p});save();render()},
+rest(n){clearInterval(A.rt);const e=()=>toast('Rest '+n+'s');e();A.rt=setInterval(()=>{if(--n<=0){clearInterval(A.rt);toast('Rest over. Go!');navigator.vibrate&&navigator.vibrate(300)}else e()},1000)},
+weight(){form('Log weight',[['w','Weight (kg)','number',S.weights.length?S.weights[S.weights.length-1].w:'']],o=>{const w=num(o.w,0);if(w>0)S.weights.push({d:D(0),w})})},
+coffeeGoal(){const c=S.coffee;form('Coffee goals',[['l','Daily limit (cups)','number',c.limit],['tg','Target limit (cups)','number',c.target],['a','Lower limit by 1 every N days (0 = off)','number',c.auto]],o=>{c.limit=num(o.l,4);c.target=num(o.tg,0);c.auto=num(o.a,0);c.changed=D(0);if(!c.start)c.start=D(0)})},
+del(k,i){if(confirm('Delete this item?')){S[k]=S[k].filter(x=>x.id!=i);save();render()}},
+fstart(){F.end=Date.now()+cur()*1000;F.run=true;clearInterval(F.iv);F.iv=setInterval(tick,300);askNotify();fnote();render()},
+fpause(){fcancel();F.left=cur();F.run=false;clearInterval(F.iv);render()},
+freset(){fcancel();clearInterval(F.iv);F.run=false;F.left=null;render()},
+fset(){form('Timer durations',[['f','Focus (minutes)','number',S.set.f],['b','Break (minutes)','number',S.set.b]],o=>{S.set.f=Math.max(1,num(o.f,25));S.set.b=Math.max(1,num(o.b,5));F.left=null;F.run=false;fcancel();clearInterval(F.iv)})},
+prof(){form('Profile & goals',[['n','Your name','text',S.set.name],['g','Daily study goal (min)','number',S.set.goal],['w','Weight goal (kg)','number',S.set.wgoal]],o=>{S.set.name=o.n;S.set.goal=Math.max(1,num(o.g,120));S.set.wgoal=o.w})},
+exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='rise-backup-'+D(0)+'.json';a.click();toast('Backup downloaded')},
+imp(el){const f=el.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||typeof o!='object'||!Array.isArray(o.habits))throw 0;S=Object.assign(def(),o);save();render();toast('Backup restored')}).catch(()=>toast('Invalid backup file'))},
+reset(){if(confirm('Erase ALL data? This cannot be undone.')&&confirm('Really erase everything?')){S=def();save();render();toast('Data reset')}}};
+// ---- notifications
+function askNotify(){if(LN){rsync();return}try{'Notification'in window&&Notification.permission=='default'&&Notification.requestPermission()}catch(e){}}
+function notify(m){try{if('Notification'in window&&Notification.permission=='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('RISE',{body:m,icon:'icons/icon-192.png'}));else toast(m)}catch(e){toast(m)}}
+// native (Android) background reminders via Capacitor Local Notifications
+const LN=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.Plugins.LocalNotifications:null;
+const nid=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 10+Math.abs(h)%2000000000};
+let rt0,rbusy=false,rdirty=false;
+function rsync(){if(!LN)return;clearTimeout(rt0);rt0=setTimeout(doSync,800)}
+async function doSync(){if(rbusy){rdirty=true;return}rbusy=true;try{
+const items=[...S.courses.map(c=>[c,'Time to study: '+c.n]),...S.habits.map(h=>[h,'Habit reminder: '+h.n])].filter(([x])=>x.t&&/^\d\d:\d\d$/.test(x.t));
+const old=JSON.parse(localStorage.getItem('rise.rem')||'[]');if(old.length)await LN.cancel({notifications:old.map(id=>({id}))});
+if(!items.length){localStorage.setItem('rise.rem','[]');return}
+let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted'){toast('Allow notifications to get reminders');return}
+await LN.createChannel({id:'rise',name:'RISE reminders',importance:4,vibration:true}).catch(()=>{});
+const ns=[];items.forEach(([x,m])=>{const[hh,mm]=x.t.split(':').map(Number);x.days.forEach(d=>ns.push({id:nid(x.id+d),channelId:'rise',title:'RISE',body:m,schedule:{on:{weekday:d+1,hour:hh,minute:mm},allowWhileIdle:true}}))});
+await LN.schedule({notifications:ns});localStorage.setItem('rise.rem',JSON.stringify(ns.map(n=>n.id)))
+}catch(e){console.error(e)}finally{rbusy=false;if(rdirty){rdirty=false;rsync()}}}
+const fnote=()=>{LN&&LN.createChannel({id:'rise',name:'RISE reminders',importance:4,vibration:true}).catch(()=>{}).then(()=>LN.schedule({notifications:[{id:1,channelId:'rise',title:'RISE',body:(F.phase=='f'?'Focus session':'Break')+' finished',schedule:{at:new Date(F.end),allowWhileIdle:true}}]})).catch(()=>{})},fcancel=()=>{LN&&LN.cancel({notifications:[{id:1}]}).catch(()=>{})};
+const RL={};!LN&&setInterval(()=>{const n=new Date(),hm=n.toTimeString().slice(0,5);[...S.courses.map(c=>[c,'Time to study: '+c.n]),...S.habits.map(h=>[h,'Habit reminder: '+h.n])].forEach(([x,m])=>{const k=x.id+D(0)+hm;if(x.t==hm&&x.days.includes(n.getDay())&&!RL[k]){RL[k]=1;notify(m)}})},20000);
+// ---- nav
+let tab='home';const NAV=[['home','Home'],['study','Study'],['fit','Fitness'],['cup','Coffee','coffee'],['habit','Habits','habits'],['timer','Focus','focus'],['chart','Stats','stats']];
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(){try{$('#v').innerHTML=V[tab]()}catch(e){console.error(e);$('#v').innerHTML='<div class="card empty">Something went wrong. Your data is safe.</div>'}$('#nav').innerHTML=NAV.map(n=>`<button class="${(n[2]||n[0])==tab?'on':''}" onclick="go('${n[2]||n[0]}')">${ic(n[0])}<span>${n[1]}</span></button>`).join('')}
+taper();render();rsync();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
